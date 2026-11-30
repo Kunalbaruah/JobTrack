@@ -1,8 +1,8 @@
-\# JobTrack – Job Application Tracker
+JobTrack – Job Application Tracker
 
 
 
-\## About the Project
+ About the Project
 
 
 
@@ -14,73 +14,73 @@ The application provides a centralized dashboard where users can track their job
 
 
 
-\## Features
+ Features
 
 
 
-\- \*\*User Authentication:\*\* Login and create a new account.
+User Authentication: Login and create a new account.
 
-\- \*\*Dashboard:\*\* View and manage job application activities.
+Dashboard: View and manage job application activities.
 
-\- \*\*Add Applications:\*\* Store details of applied jobs.
+Add Applications: Store details of applied jobs.
 
-\- \*\*Edit \& Delete:\*\* Update or remove application records.
+Edit \& Delete: Update or remove application records.
 
-\- \*\*Search \& Filter:\*\* Find applications and filter them by status.
+Search \& Filter: Find applications and filter them by status.
 
-\- \*\*Application Analytics:\*\* Visualize job application progress.
+Application Analytics: Visualize job application progress.
 
-\- \*\*Dark \& Light Mode:\*\* Switch between different interface themes.
+Dark \& Light Mode: Switch between different interface themes.
 
-\- \*\*Responsive Interface:\*\* Access the application through different screen sizes.
-
-
-
-\## Technologies Used
+Responsive Interface:\\Access the application through different screen sizes.
 
 
 
-\*\*Frontend\*\*
-
-\- HTML5
-
-\- CSS3
-
-\- JavaScript
-
-\- Chart.js
+Technologies Used
 
 
 
-\*\*Backend\*\*
+Frontend
 
-\- Python
+ HTML5
 
-\- Flask
+ CSS3
 
+JavaScript
 
-
-\*\*Database\*\*
-
-\- Database integration for storing application and user information.
+Chart.js
 
 
 
-\*\*Development Tools\*\*
+Backend
 
-\- Visual Studio Code
+ Python
 
-\- Git
-
-\- GitHub
+ Flask
 
 
 
-\## Project Structure
+ Database
+
+ Database integration for storing application and user information.
 
 
 
-```text
+Development Tools
+
+ Visual Studio Code
+
+ Git
+
+ GitHub
+
+
+
+ Project Structure
+
+
+
+text
 
 JobTrack/
 
@@ -122,11 +122,11 @@ JobTrack/
 
 
 
-\## Installation and Setup
+ Installation and Setup
 
 
 
-\### 1. Clone the Repository
+ 1. Clone the Repository
 
 
 
@@ -138,7 +138,7 @@ git clone https://github.com/YOUR-USERNAME/JobTrack.git
 
 
 
-\### 2. Navigate to the Project Folder
+ 2. Navigate to the Project Folder
 
 
 
@@ -149,8 +149,7 @@ cd JobTrack
 ```
 
 
-
-\### 3. Create a Virtual Environment
+ 3. Create a Virtual Environment
 
 
 
@@ -162,7 +161,7 @@ python -m venv venv
 
 
 
-\### 4. Activate the Virtual Environment
+ 4. Activate the Virtual Environment
 
 
 
@@ -170,7 +169,7 @@ Windows PowerShell:
 
 
 
-```powershell
+powershell
 
 .\\venv\\Scripts\\Activate.ps1
 
@@ -178,11 +177,11 @@ Windows PowerShell:
 
 
 
-\### 5. Install Dependencies
+ 5. Install Dependencies
 
 
 
-```bash
+bash
 
 pip install -r requirements.txt
 
@@ -190,7 +189,7 @@ pip install -r requirements.txt
 
 
 
-\### 6. Run the Application
+ 6. Run the Application
 
 
 
@@ -206,7 +205,7 @@ Open your browser and visit:
 
 
 
-```text
+text
 
 http://127.0.0.1:5000/
 
@@ -214,7 +213,7 @@ http://127.0.0.1:5000/
 
 
 
-\## Project Objective
+ Project Objective
 
 
 
@@ -222,23 +221,23 @@ The main objective of JobTrack is to simplify the job application management pro
 
 
 
-\## Future Improvements
+ Future Improvements
 
 
 
-\- Email notifications for application updates.
+ Email notifications for application updates.
 
-\- Job search API integration.
+ Job search API integration.
 
-\- Resume management.
+ Resume management.
 
-\- Interview scheduling.
+ Interview scheduling.
 
-\- Advanced application analytics.
+ Advanced application analytics.
 
 
 
-\## Author
+Author
 
 
 
@@ -246,7 +245,7 @@ Developed as a personal web development project.
 
 
 
-\*\*GitHub:\*\* https://github.com/YOUR-USERNAME
+GitHub: https://github.com/YOUR-USERNAME
 
 
 
