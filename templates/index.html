@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JobTrack - Job Application Tracker</title>
+
+    <link rel="stylesheet"
+          href="../static/css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="../static/js/script.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">J</div>
+            <h2>JobTrack</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Applications</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">◒</span>
+                <span>Analytics</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="help-box">
+                <strong>Need Help?</strong>
+                <p>Track your career journey easily.</p>
+            </div>
+
+            <p class="version">JobTrack v1.0</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- Navbar -->
+
+        <header class="navbar">
+
+            <div class="search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search applications..."
+                >
+
+            </div>
+
+
+            <div class="navbar-right">
+                <button
+                class="theme-btn"
+                id="themeToggle"
+                title="Toggle theme"
+                >
+               🌙
+               </button>
+
+                <button class="notification-btn">
+                    ♢
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        K
+                    </div>
+
+                    <div class="profile-details">
+                        <strong>Kunal</strong>
+                        <span>Job Seeker</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section class="dashboard">
+
+            <!-- Dashboard Header -->
+
+            <div class="dashboard-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Track and manage your job applications.
+                    </p>
+                </div>
+
+                <button
+                    class="add-job-btn"
+                    id="openModalBtn"
+                >
+                    + Add Application
+                </button>
+
+            </div>
+
+
+            <!-- ================= STATISTICS ================= -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        💼
+                    </div>
+
+                    <div>
+                        <p>Total Applications</p>
+                        <h2 id="totalApplications">0</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📤
+                    </div>
+
+                    <div>
+                        <p>Applied</p>
+                        <h2 id="appliedApplications">0</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🎯
+                    </div>
+
+                    <div>
+                        <p>Interviews</p>
+                        <h2 id="interviewApplications">0</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🏆
+                    </div>
+
+                    <div>
+                        <p>Selected</p>
+                        <h2 id="selectedApplications">0</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= APPLICATIONS ================= -->
+
+            <div class="applications-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Job Applications</h2>
+                        <p>Manage all your applications</p>
+                    </div>
+
+
+                    <!-- Status Filter -->
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All Status
+                        </option>
+
+                        <option value="Applied">
+                            Applied
+                        </option>
+
+                        <option value="Interview">
+                            Interview
+                        </option>
+
+                        <option value="Selected">
+                            Selected
+                        </option>
+
+                        <option value="Rejected">
+                            Rejected
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Application Table -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Company</th>
+
+                                <th>Position</th>
+
+                                <th>Location</th>
+
+                                <th>Date Applied</th>
+
+                                <th>Status</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="applicationTable">
+
+                            <!-- JavaScript will insert applications here -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ================= ANALYTICS ================= -->
+
+<section class="analytics-section">
+
+    <div class="section-title">
+
+        <div>
+            <h2>Application Analytics</h2>
+            <p>Track your application progress.</p>
+        </div>
+
+    </div>
+
+
+    <div class="charts-grid">
+
+        <!-- Status Chart -->
+
+        <div class="chart-card">
+
+            <h3>Applications by Status</h3>
+
+            <div class="chart-container">
+                <canvas id="statusChart"></canvas>
+            </div>
+
+        </div>
+
+
+        <!-- Monthly Chart -->
+
+        <div class="chart-card">
+
+            <h3>Applications Over Time</h3>
+
+            <div class="chart-container">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= KANBAN BOARD ================= -->
+
+<section class="kanban-section">
+
+    <div class="section-title">
+
+        <div>
+            <h2>Application Pipeline</h2>
+            <p>See your applications by recruitment stage.</p>
+        </div>
+
+    </div>
+
+
+    <div class="kanban-board">
+
+
+        <!-- APPLIED -->
+
+        <div class="kanban-column">
+
+            <div class="kanban-header">
+
+                <h3>Applied</h3>
+
+                <span id="kanbanAppliedCount">0</span>
+
+            </div>
+
+            <div
+                class="kanban-cards"
+                id="kanbanApplied"
+            ></div>
+
+        </div>
+
+
+        <!-- INTERVIEW -->
+
+        <div class="kanban-column">
+
+            <div class="kanban-header">
+
+                <h3>Interview</h3>
+
+                <span id="kanbanInterviewCount">0</span>
+
+            </div>
+
+            <div
+                class="kanban-cards"
+                id="kanbanInterview"
+            ></div>
+
+        </div>
+
+
+        <!-- SELECTED -->
+
+        <div class="kanban-column">
+
+            <div class="kanban-header">
+
+                <h3>Selected</h3>
+
+                <span id="kanbanSelectedCount">0</span>
+
+            </div>
+
+            <div
+                class="kanban-cards"
+                id="kanbanSelected"
+            ></div>
+
+        </div>
+
+
+        <!-- REJECTED -->
+
+        <div class="kanban-column">
+
+            <div class="kanban-header">
+
+                <h3>Rejected</h3>
+
+                <span id="kanbanRejectedCount">0</span>
+
+            </div>
+
+            <div
+                class="kanban-cards"
+                id="kanbanRejected"
+            ></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ADD / EDIT MODAL ================= -->
+
+<div
+    class="modal-overlay"
+    id="modalOverlay"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">
+                    Add Application
+                </h2>
+
+                <p>
+                    Enter the details of your job application.
+                </p>
+            </div>
+
+            <button
+                class="close-btn"
+                id="closeModalBtn"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="applicationForm">
+
+            <input
+                type="hidden"
+                id="applicationId"
+            >
+
+
+            <div class="form-group">
+
+                <label>
+                    Company Name
+                </label>
+
+                <input
+                    type="text"
+                    id="company"
+                    placeholder="e.g. Google"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Job Position
+                </label>
+
+                <input
+                    type="text"
+                    id="position"
+                    placeholder="e.g. Data Analyst"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="e.g. Bangalore"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Date Applied
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Status
+                </label>
+
+                <select id="status" required>
+
+                    <option value="Applied">
+                        Applied
+                    </option>
+
+                    <option value="Interview">
+                        Interview
+                    </option>
+
+                    <option value="Selected">
+                        Selected
+                    </option>
+
+                    <option value="Rejected">
+                        Rejected
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Notes
+                </label>
+
+                <textarea
+                    id="notes"
+                    placeholder="Add notes about this application..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Save Application
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ================= DETAILS MODAL ================= -->
+
+<div
+    class="details-overlay"
+    id="detailsOverlay"
+>
+
+    <div class="details-modal">
+
+        <button
+            class="details-close"
+            id="detailsClose"
+        >
+            ×
+        </button>
+
+
+        <div class="details-company">
+
+            <div
+                class="details-logo"
+                id="detailsLogo"
+            >
+                G
+            </div>
+
+            <div>
+
+                <h2 id="detailsCompany">
+                    Google
+                </h2>
+
+                <p id="detailsPosition">
+                    Data Analyst
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="details-status">
+            <span
+                class="status"
+                id="detailsStatus"
+            >
+                Applied
+            </span>
+        </div>
+
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+
+                <span>📍 Location</span>
+
+                <strong id="detailsLocation">
+                    Bangalore
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>📅 Date Applied</span>
+
+                <strong id="detailsDate">
+                    27 Aug 2026
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="notes-section">
+
+            <h3>Notes</h3>
+
+            <p id="detailsNotes">
+                No notes added.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+</body>
+
+</html>
